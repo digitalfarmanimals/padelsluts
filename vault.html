@@ -105,6 +105,7 @@
         <button class="tab on" data-pane="creative" onclick="tab('creative')">Creative</button>
         <button class="tab" data-pane="format" onclick="tab('format')">The Format</button>
         <button class="tab" data-pane="invest" onclick="tab('invest')">Investment</button>
+        <button class="tab" data-pane="entry" onclick="tab('entry')">Entry Flow</button>
       </div>
       <a class="dlpack" href="vault/kourt-king-pack.pdf" download="Kourt King Pack.pdf">⤓ Download pack</a>
     </div>
@@ -114,6 +115,7 @@
       </div>
       <div class="pane" id="pane-format"><iframe id="if-format" title="The Format" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
       <div class="pane" id="pane-invest"><iframe id="if-invest" title="Investment Case" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <div class="pane" id="pane-entry"><iframe id="if-entry" title="Entry Flow" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
     </div>
   </div>
 
@@ -131,7 +133,7 @@
 
   // Creative & Format decks = page images (view-only, no download). Update if page counts change.
   const CREATIVE_PAGES=11;
-  const IFRAME_SRC={ format:"vault/format.html", invest:"vault/investment.html" };
+  const IFRAME_SRC={ format:"vault/format.html", invest:"vault/investment.html", entry:"vault/entry-flow.html" };
   const loaded={};
 
   async function sha256(str){
@@ -177,6 +179,7 @@
     document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pane")===name); });
     document.querySelectorAll(".pane").forEach(function(p){ p.classList.remove("on"); });
     document.getElementById("pane-"+name).classList.add("on");
+    var at=document.querySelector(".tab.on"); if(at&&at.scrollIntoView){ try{ at.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){} }
   }
 
   // allow Enter key to submit
