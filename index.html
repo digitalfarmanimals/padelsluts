@@ -239,6 +239,9 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
   .entrydone .etick{width:52px;height:52px;border-radius:50%;background:#C7F23D;color:#0A0B0D;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:27px;font-weight:700}
   .entrydone h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:24px}
   .entrydone p{color:#9AA1AD;font-size:14px;margin-top:8px}
+  .ecard{width:100%;max-width:290px;aspect-ratio:1080/1920;border-radius:14px;margin:18px auto 2px;display:block;box-shadow:0 14px 44px rgba(0,0,0,.55)}
+  .ecardbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .ecardbtns .btn{padding:12px 20px;font-size:13px}
   .entryform .eplay{background:rgba(199,242,61,.05);border:1px solid rgba(199,242,61,.22);border-radius:14px;padding:14px}
   .entryform .eplay input{background:rgba(0,0,0,.28)}
   .entryform .ehint{margin-top:9px;font-size:12px;color:#8A909C;line-height:1.5}
@@ -410,8 +413,13 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
     <div class="entrydone" id="e_done">
       <div class="etick">✓</div>
       <h3>You're in.</h3>
-      <p>We've got your entry — keep an eye on your email.</p>
-      <button class="btn btn-volt" id="e_share" type="button" style="margin-top:18px;justify-content:center;">Share you're in →</button>
+      <p>Here's your KOURT card — post it to your story, tag us, and send your mates to kourt.co.uk.</p>
+      <canvas id="e_card" class="ecard" width="1080" height="1920"></canvas>
+      <div class="ecardbtns">
+        <button class="btn btn-volt" id="e_dl" type="button">Download card</button>
+        <button class="btn btn-ghost" id="e_copycap" type="button">Copy caption</button>
+      </div>
+      <button class="btn btn-ghost" id="e_share" type="button" style="margin-top:10px;justify-content:center;font-size:12px;">Share a link instead</button>
     </div>
   </div>
 </section>
@@ -497,9 +505,16 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
       }
       try{ if(email) sb.from('kings_signups').insert({ email:email, source:"kk-entry · "+(city||"") }); }catch(e4){}
       E('entry').style.display='none'; E('e_done').classList.add('on');
+      try{ makeShareCard({name:name, club:city, level:level, line:shout, file:_ef}); }catch(_c){}
     }catch(err){
       btn.disabled=false; btn.textContent='Enter the hunt'; E('e_bar').classList.remove('on');
-      eMsg(/bucket|exist|404/i.test(err.message||'') ? "Entries aren't switched on yet — try again shortly." : "Something went wrong — give it another go.",'err');
+      var m=(err&&err.message)||'';
+      eMsg(
+        (/network/i.test(m)||!navigator.onLine) ? "Upload didn't finish — looks like your connection dropped. Your details are saved, just hit Enter again on better signal." :
+        /413|large|entity too/i.test(m) ? "That video's too big to upload here — try a shorter clip." :
+        /bucket|exist|404/i.test(m) ? "Entries aren't switched on yet — try again shortly." :
+        "Something went wrong — give it another go (your details are saved).",
+      'err');
     }
   });
   // share-after-entry — the flywheel
@@ -510,6 +525,43 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
       else { try{ navigator.clipboard.writeText(d.text+" "+d.url); sbtn.textContent="Link copied ✓"; }catch(e){ prompt("Copy & share:", d.text+" "+d.url); } }
     });
   })();
+
+  // ---- share card: branded KOURT story card generated from the entry ----
+  function _rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function _wrap(ctx,text,x,y,maxW,lh,max){var words=text.split(/\s+/),line="",lines=[];for(var i=0;i<words.length;i++){var t=line?line+" "+words[i]:words[i];if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=words[i];}else line=t;}if(line)lines.push(line);if(max&&lines.length>max){lines=lines.slice(0,max);lines[max-1]=lines[max-1].replace(/.{1}$/,"…");}for(var j=0;j<lines.length;j++)ctx.fillText(lines[j],x,y+j*lh);}
+  function _crown(ctx,x,y,s,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y+s);ctx.lineTo(x,y+s*0.35);ctx.lineTo(x+s*0.28,y+s*0.62);ctx.lineTo(x+s*0.5,y);ctx.lineTo(x+s*0.72,y+s*0.62);ctx.lineTo(x+s,y+s*0.35);ctx.lineTo(x+s,y+s);ctx.closePath();ctx.fill();}
+  function drawCard(ctx,d,photo){
+    var W=1080,H=1920,VOLT="#C7F23D",GOLD="#E8B931",INK="#0A0B0D",WHITE="#F4F6F2",DIM="#9AA1AD";
+    ctx.fillStyle=INK;ctx.fillRect(0,0,W,H);
+    if(photo){var iw=photo.width,ih=photo.height,sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc;ctx.drawImage(photo,(W-dw)/2,(H-dh)/2,dw,dh);}
+    else{var g=ctx.createRadialGradient(W*0.8,H*0.15,60,W*0.8,H*0.15,900);g.addColorStop(0,"rgba(199,242,61,.18)");g.addColorStop(1,"rgba(199,242,61,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=0.06;_crown(ctx,W/2-190,H*0.27,380,VOLT);ctx.globalAlpha=1;}
+    var gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,"rgba(10,11,13,.55)");gr.addColorStop(0.45,"rgba(10,11,13,.25)");gr.addColorStop(0.72,"rgba(10,11,13,.78)");gr.addColorStop(1,"rgba(10,11,13,.97)");ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    var m=48;ctx.strokeStyle="rgba(199,242,61,.9)";ctx.lineWidth=3;ctx.strokeRect(m,m,W-2*m,H-2*m);
+    ctx.textBaseline="alphabetic";_crown(ctx,m+34,m+40,46,GOLD);
+    ctx.fillStyle=WHITE;ctx.font='68px Anton';ctx.textAlign="left";ctx.fillText("KOURT",m+100,m+86);
+    ctx.fillStyle=VOLT;ctx.font='700 24px "Space Grotesk"';ctx.textAlign="right";ctx.fillText("THE HUNT · 2026",W-m-30,m+70);
+    var bx=m+40,bottom=H-m-54;ctx.textAlign="center";
+    ctx.fillStyle="rgba(244,246,242,.5)";ctx.font='700 20px "Space Grotesk"';ctx.fillText("BRITAIN'S BEST AMATEUR PADEL PLAYER",W/2,bottom-34);
+    ctx.fillStyle=VOLT;ctx.font='600 26px "Space Grotesk"';ctx.fillText("kourt.co.uk",W/2,bottom);
+    ctx.textAlign="left";var y=H-m-470;
+    ctx.font='700 26px "Space Grotesk"';var kt="IN THE HUNT",kw=ctx.measureText(kt).width+40;ctx.fillStyle=VOLT;_rr(ctx,bx,y-30,kw,46,23);ctx.fill();ctx.fillStyle=INK;ctx.fillText(kt,bx+20,y+2);
+    ctx.fillStyle=WHITE;ctx.font='104px Anton';var nm=(d.name||"").toUpperCase();while(ctx.measureText(nm).width>W-2*bx&&parseInt(ctx.font)>58){ctx.font=(parseInt(ctx.font)-6)+'px Anton';}ctx.fillText(nm,bx,y+128);
+    ctx.font='500 34px "Space Grotesk"';var mx=bx,ly=y+184;if(d.club){ctx.fillStyle=DIM;ctx.fillText(d.club,mx,ly);mx+=ctx.measureText(d.club).width;}if(d.level){ctx.fillStyle=DIM;ctx.fillText("   ·   ",mx,ly);mx+=ctx.measureText("   ·   ").width;ctx.fillStyle=VOLT;ctx.fillText("Level "+d.level,mx,ly);}
+    if(d.line){var qy=y+244;ctx.fillStyle=VOLT;ctx.fillRect(bx,qy-34,6,96);ctx.fillStyle=WHITE;ctx.font='italic 600 40px Archivo';_wrap(ctx,"“"+d.line+"”",bx+28,qy,W-2*bx-28,52,2);}
+  }
+  function _grabStill(file){return new Promise(function(res){try{var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';var url=URL.createObjectURL(file);v.src=url;var done=false,fin=function(img){if(done)return;done=true;try{URL.revokeObjectURL(url);}catch(e){}res(img);};v.onloadedmetadata=function(){try{v.currentTime=Math.min(1.5,(v.duration||3)*0.25);}catch(e){fin(null);}};v.onseeked=function(){try{var c=document.createElement('canvas');c.width=v.videoWidth||720;c.height=v.videoHeight||1280;c.getContext('2d').drawImage(v,0,0,c.width,c.height);fin(c);}catch(e){fin(null);}};v.onerror=function(){fin(null);};setTimeout(function(){fin(null);},6000);}catch(e){res(null);}});}
+  async function makeShareCard(d){
+    var canvas=E('e_card'); if(!canvas) return;
+    canvas.width=1080; canvas.height=1920;
+    try{ await document.fonts.ready; }catch(e){}
+    var ctx=canvas.getContext('2d');
+    try{ drawCard(ctx,d,null); }catch(e){}
+    var photo=null; try{ if(d.file) photo=await _grabStill(d.file); }catch(e){}
+    if(photo){ try{ drawCard(ctx,d,photo); }catch(e){} }
+    var cap="I've entered the hunt for Britain's best amateur padel player 🎾🔥\n\nThink you've got it? Enter at kourt.co.uk\n\n#KOURT #KOURTKING #padel";
+    var dl=E('e_dl'); if(dl) dl.onclick=function(){ try{ canvas.toBlob(function(b){ if(!b)return; var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='kourt-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){a.remove();},100); },'image/png'); }catch(e){} };
+    var cc=E('e_copycap'); if(cc) cc.onclick=function(){ try{ navigator.clipboard.writeText(cap); cc.textContent='Caption copied ✓'; }catch(e){ prompt('Copy caption:', cap); } };
+  }
 
   // hero music — plays once softly on first interaction (browsers block autoplay-with-sound until a gesture), then silent loops
   (function(){
