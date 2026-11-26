@@ -211,6 +211,40 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
 .hero .strap:before{content:'';width:28px;height:1px;background:var(--volt);display:inline-block;}
 .footpromise{font-family:'Archivo';font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--white);}
 .footpromise span{color:var(--volt);}
+  /* entry form */
+  .entryform{max-width:470px;margin:28px auto 0;display:flex;flex-direction:column;gap:14px;text-align:left;background:#15181E;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 20px}
+  .entryform .efl{display:flex;flex-direction:column;gap:7px}
+  .entryform label{font-family:'Archivo',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9AA1AD}
+  .entryform label .opt{color:#5A616B}
+  .entryform input,.entryform select{width:100%;background:#1B1F26;border:1px solid rgba(255,255,255,.22);color:#F4F6F2;border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+  .entryform input:focus,.entryform select:focus{border-color:#C7F23D}
+  .entryform input::placeholder{color:#5A616B}
+  .entryform select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239AA1AD' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .entryform .erow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .edrop{border:1.5px dashed rgba(255,255,255,.22);border-radius:14px;padding:20px 16px;text-align:center;cursor:pointer;background:#1B1F26;transition:.15s}
+  .edrop:hover{border-color:#C7F23D}
+  .edrop.has{border-style:solid;border-color:#C7F23D}
+  .edrop .eic{width:32px;height:32px;color:#C7F23D;margin:0 auto 8px}
+  .edrop .et{font-family:'Archivo';font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .edrop .es{color:#9AA1AD;font-size:12.5px;margin-top:4px}
+  .edrop .efn{color:#C7F23D;font-size:13px;margin-top:6px;font-weight:600;word-break:break-word}
+  .ebar{height:6px;border-radius:6px;background:#1B1F26;overflow:hidden;margin-top:8px;display:none}
+  .ebar.on{display:block}
+  .ebar i{display:block;height:100%;width:0;background:#C7F23D;border-radius:6px;transition:width .2s}
+  .emsg{font-size:13px;min-height:1px;text-align:center}
+  .emsg.err{color:#ff5a5f}
+  .entrydone{display:none;max-width:470px;margin:28px auto 0;text-align:center;background:#15181E;border:1px solid rgba(199,242,61,.4);border-radius:18px;padding:34px 24px}
+  .entrydone.on{display:block}
+  .entrydone .etick{width:52px;height:52px;border-radius:50%;background:#C7F23D;color:#0A0B0D;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:27px;font-weight:700}
+  .entrydone h3{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:24px}
+  .entrydone p{color:#9AA1AD;font-size:14px;margin-top:8px}
+  .entryform .eplay{background:rgba(199,242,61,.05);border:1px solid rgba(199,242,61,.22);border-radius:14px;padding:14px}
+  .entryform .eplay input{background:rgba(0,0,0,.28)}
+  .entryform .ehint{margin-top:9px;font-size:12px;color:#8A909C;line-height:1.5}
+  .entryform .ehint b{color:#C7F23D;font-weight:600}
+  .entryform .econsent{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:#9AA1AD;line-height:1.4;cursor:pointer;user-select:none}
+  .entryform .econsent input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#C7F23D}
+  @media(max-width:560px){.entryform .erow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -346,34 +380,37 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
 <section class="final band" id="enter">
   <div class="glowc"></div>
   <div class="wrap">
-    <div class="kicker reveal" style="display:block;margin-bottom:18px;">The presave · bring the hunt to your city</div>
-    <h2 class="h-xl reveal">Where should<br>the hunt land?</h2>
-    <p class="reveal">We roll into the cities that shout loudest. Add your name and your city — when yours hits the number, Kourt King comes to you.</p>
-    <form class="form form-wait reveal" id="signup" onsubmit="return false;">
-      <input type="email" id="email" placeholder="Your email" required>
-      <select id="city" required>
-        <option value="" disabled selected>Your city</option>
-        <option>London</option>
-        <option>Manchester</option>
-        <option>Birmingham</option>
-        <option>Leeds</option>
-        <option>Liverpool</option>
-        <option>Bristol</option>
-        <option>Glasgow</option>
-        <option>Edinburgh</option>
-        <option>Newcastle</option>
-        <option>Nottingham</option>
-        <option>Sheffield</option>
-        <option>Cardiff</option>
-        <option value="__other">Somewhere else…</option>
-      </select>
-      <input type="text" id="cityOther" placeholder="Which city?" autocomplete="off">
-      <button class="btn btn-volt" type="submit" style="white-space:nowrap;">Add my name →</button>
+    <div class="kicker reveal" style="display:block;margin-bottom:16px;">Enter the hunt</div>
+    <h2 class="h-xl reveal">Think you've got it?</h2>
+    <p class="reveal">Film yourself playing — and tell us why it should be you. Add your details, and you're in.</p>
+    <form class="entryform reveal" id="entry" onsubmit="return false">
+      <div class="efl"><label for="e_name">Your name</label><input id="e_name" type="text" autocomplete="name" placeholder="First and last name"></div>
+      <div class="efl"><label for="e_email">Email</label><input id="e_email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com"></div>
+      <div class="erow">
+        <div class="efl"><label for="e_city">City / club</label><input id="e_city" type="text" placeholder="e.g. Manchester"></div>
+        <div class="efl"><label for="e_level">Playtomic level</label><select id="e_level"><option value="">Select</option><option>1.0 – 2.0 (new)</option><option>2.0 – 2.5</option><option>2.5 – 3.0</option><option>3.0 – 3.5</option><option>3.5 – 4.0</option><option>4.0 – 4.5</option><option>4.5 – 5.0</option><option>5.0+ (elite)</option></select></div>
+      </div>
+      <div class="efl eplay"><label for="e_play">Playtomic profile</label><input id="e_play" type="text" autocapitalize="none" placeholder="Paste your Playtomic profile link"><div class="ehint">This is how we verify your level and build your player card. In the Playtomic app: tap your profile → <b>Share</b> → <b>Copy link</b>.</div></div>
+      <div class="efl"><label for="e_insta">Instagram <span class="opt">· optional</span></label><input id="e_insta" type="text" autocapitalize="none" placeholder="@yourhandle"></div>
+      <div class="efl"><label for="e_shout">Your shout <span class="opt">· why you? (optional)</span></label><input id="e_shout" type="text" placeholder="One line about you — the more you, the better"></div>
+      <div class="efl"><label>Your video</label>
+        <div class="edrop" id="e_drop">
+          <svg class="eic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>
+          <div class="et">Upload your clip</div><div class="es">30–60 secs — show your padel <b style="color:#F4F6F2">and</b> your personality. MP4/MOV.</div>
+          <div class="efn" id="e_fn" hidden></div>
+        </div>
+        <input id="e_vid" type="file" accept="video/*" style="display:none">
+        <div class="ebar" id="e_bar"><i id="e_barfill"></i></div>
+      </div>
+      <label class="econsent"><input type="checkbox" id="e_consent"><span>I'm happy for KOURT to use my clip to promote the hunt.</span></label>
+      <button class="btn btn-volt" id="e_go" type="submit" style="width:100%;justify-content:center;">Enter the hunt</button>
+      <div class="emsg" id="e_msg"></div>
     </form>
-    <div class="ok wrap" id="okmsg" style="margin:14px auto 0;display:none;"></div>
-    <div class="race" id="race">
-      <div class="race-h">Cities leading the race</div>
-      <div id="raceList"></div>
+    <div class="entrydone" id="e_done">
+      <div class="etick">✓</div>
+      <h3>You're in.</h3>
+      <p>We've got your entry — keep an eye on your email.</p>
+      <button class="btn btn-volt" id="e_share" type="button" style="margin-top:18px;justify-content:center;">Share you're in →</button>
     </div>
   </div>
 </section>
@@ -413,60 +450,65 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
   var SUPABASE_URL="https://yeuyjgjxypqflynephhq.supabase.co";
   var SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlldXlqZ2p4eXBxZmx5bmVwaGhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MDE3ODYsImV4cCI6MjA5NzI3Nzc4Nn0.JsOcrIJ19_LS1WX5h4Sjeh-lOENV2GZr28BFd8uuW9M";
   var sb=null; try{ if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); }catch(e){}
-  // city presave: email + city → Supabase (Kourt project only — never Katalog)
-  var citySel=document.getElementById('city'), cityOther=document.getElementById('cityOther');
-  citySel.addEventListener('change',function(){
-    var o=(citySel.value==="__other");
-    cityOther.style.display=o?'block':'none';
-    if(o){ cityOther.focus(); } else { cityOther.style.borderColor=""; }
+  // Entry: video upload → kk_entries + auditions bucket (Kourt project only — never Katalog)
+  var _ef=null, E=function(id){return document.getElementById(id);};
+  E('e_drop').addEventListener('click',function(){ E('e_vid').click(); });
+  E('e_vid').addEventListener('change',function(){
+    _ef=this.files&&this.files[0]||null;
+    if(_ef){ E('e_drop').classList.add('has'); E('e_fn').hidden=false; E('e_fn').textContent=_ef.name+" · "+Math.round(_ef.size/1048576)+" MB"; }
   });
-  function titleCase(s){ return s.replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();}); }
-  function chosenCity(){ return (citySel.value==="__other") ? (cityOther.value||"").trim() : (citySel.value||"").trim(); }
-
-  document.getElementById('signup').addEventListener('submit',function(e){
+  function eUp(file,onProg){
+    return new Promise(function(res,rej){
+      var ext=(file.name.split(".").pop()||"mp4").toLowerCase();
+      var path="entries/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+      var xhr=new XMLHttpRequest();
+      xhr.open("POST", SUPABASE_URL+"/storage/v1/object/auditions/"+encodeURI(path));
+      xhr.setRequestHeader("Authorization","Bearer "+SUPABASE_ANON_KEY);
+      xhr.setRequestHeader("apikey",SUPABASE_ANON_KEY);
+      xhr.setRequestHeader("x-upsert","true");
+      if(file.type) xhr.setRequestHeader("Content-Type",file.type);
+      xhr.upload.onprogress=function(e){ if(e.lengthComputable&&onProg) onProg(e.loaded/e.total); };
+      xhr.onload=function(){ (xhr.status>=200&&xhr.status<300)?res("auditions/"+path):rej(new Error(xhr.responseText||("HTTP "+xhr.status))); };
+      xhr.onerror=function(){ rej(new Error("network")); };
+      xhr.send(file);
+    });
+  }
+  function eMsg(t,cls){ var m=E('e_msg'); m.textContent=t||""; m.className="emsg"+(cls?" "+cls:""); }
+  E('entry').addEventListener('submit', async function(e){
     e.preventDefault();
-    var elEmail=document.getElementById('email');
-    var em=(elEmail.value||"").trim().toLowerCase();
-    var city=chosenCity();
-    if(!/^.+@.+\..+$/.test(em)){ elEmail.focus(); elEmail.style.borderColor="#ff5a5f"; return; }
-    if(!city){ var t=(citySel.value==="__other")?cityOther:citySel; t.focus(); t.style.borderColor="#ff5a5f"; return; }
-    city=titleCase(city);
-    try{ localStorage.setItem("kk_signup",em); localStorage.setItem("kk_city",city); }catch(e){}
-    if(sb){
-      try{ sb.from("kings_signups").insert({ email:em, source:"kk-site · "+city }); }catch(e){}
-      try{ sb.from("city_waitlist").upsert({ email:em, city:city },{ onConflict:"email,city", ignoreDuplicates:true }); }catch(e){}
+    var name=E('e_name').value.trim(), email=E('e_email').value.trim(), city=E('e_city').value.trim(),
+        level=E('e_level').value, insta=E('e_insta').value.trim(), play=E('e_play').value.trim(), shout=E('e_shout').value.trim();
+    eMsg('');
+    if(!name){ return eMsg('Add your name.','err'); }
+    if(!/^.+@.+\..+$/.test(email)){ return eMsg('Add a valid email.','err'); }
+    if(!play){ return eMsg('Add your Playtomic profile link — it’s how we verify your level.','err'); }
+    if(!_ef){ return eMsg('Add a video of you playing.','err'); }
+    if(_ef.size>200*1048576){ return eMsg("That video's a bit big — keep it under 200MB.",'err'); }
+    if(!E('e_consent').checked){ return eMsg('Tick the box so we can use your clip.','err'); }
+    var btn=E('e_go'); btn.disabled=true; btn.textContent='Uploading…'; E('e_bar').classList.add('on');
+    try{
+      var vpath=await eUp(_ef,function(p){ E('e_barfill').style.width=Math.round(p*100)+'%'; });
+      var row={ name:name, email:email, city:city, level:level, handle:insta, playtomic:play, pitch:shout, video_path:vpath, file_name:_ef.name, file_size:_ef.size };
+      var r={}; try{ r=await sb.from('kk_entries').insert(row); }catch(e2){ r={error:e2}; }
+      if(r && r.error){
+        var extra=(shout?shout+" — ":"")+"Level: "+level+" · IG: "+insta+" · Playtomic: "+play+" · "+email;
+        try{ await sb.from('kk_entries').insert({ name:name, city:city, handle:insta, pitch:extra, video_path:vpath, file_name:_ef.name, file_size:_ef.size }); }catch(e3){}
+      }
+      try{ if(email) sb.from('kings_signups').insert({ email:email, source:"kk-entry · "+(city||"") }); }catch(e4){}
+      E('entry').style.display='none'; E('e_done').classList.add('on');
+    }catch(err){
+      btn.disabled=false; btn.textContent='Enter the hunt'; E('e_bar').classList.remove('on');
+      eMsg(/bucket|exist|404/i.test(err.message||'') ? "Entries aren't switched on yet — try again shortly." : "Something went wrong — give it another go.",'err');
     }
-    document.getElementById('signup').style.display='none';
-    var ok=document.getElementById('okmsg');
-    ok.textContent="You're on the "+city+" list. We come when your city shouts loud enough. 🎾";
-    ok.style.display='block';
-    showCount(city, ok);
-    loadRace();
   });
-
-  function showCount(city, ok){
-    if(!sb) return;
-    try{
-      sb.from("city_waitlist_counts").select("n").eq("city",city).single().then(function(r){
-        if(r && r.data && r.data.n){ ok.textContent="You're on the "+city+" list — "+r.data.n+" "+(r.data.n===1?"person wants":"people want")+" the hunt there. 🎾"; }
-      });
-    }catch(e){}
-  }
-  function loadRace(){
-    if(!sb) return;
-    try{
-      sb.from("city_waitlist_counts").select("city,n").order("n",{ascending:false}).limit(6).then(function(r){
-        if(!r||!r.data||!r.data.length) return;
-        var max=r.data[0].n||1, list=document.getElementById('raceList');
-        list.innerHTML=r.data.map(function(c,i){
-          var pct=Math.max(8,Math.round((c.n/max)*100));
-          return '<div class="race-row"><span class="race-rank">'+(i+1)+'</span><span class="race-city">'+String(c.city).replace(/</g,"&lt;")+'</span><span class="race-bar"><i style="width:'+pct+'%"></i></span><span class="race-n">'+c.n+'</span></div>';
-        }).join('');
-        document.getElementById('race').style.display='block';
-      });
-    }catch(e){}
-  }
-  loadRace();
+  // share-after-entry — the flywheel
+  (function(){ var sbtn=E('e_share'); if(!sbtn) return;
+    sbtn.addEventListener('click', function(){
+      var d={ title:"KOURT", text:"I just entered the hunt for Britain's best amateur padel player 🎾 Think you've got it?", url:"https://kourt.co.uk" };
+      if(navigator.share){ navigator.share(d).catch(function(){}); }
+      else { try{ navigator.clipboard.writeText(d.text+" "+d.url); sbtn.textContent="Link copied ✓"; }catch(e){ prompt("Copy & share:", d.text+" "+d.url); } }
+    });
+  })();
 
   // hero music — plays once softly on first interaction (browsers block autoplay-with-sound until a gesture), then silent loops
   (function(){
