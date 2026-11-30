@@ -484,10 +484,9 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
       xhr.open("POST", SUPABASE_URL+"/storage/v1/object/auditions/"+encodeURI(path));
       xhr.setRequestHeader("Authorization","Bearer "+SUPABASE_ANON_KEY);
       xhr.setRequestHeader("apikey",SUPABASE_ANON_KEY);
-      xhr.setRequestHeader("x-upsert","true");
       if(file.type) xhr.setRequestHeader("Content-Type",file.type);
       xhr.upload.onprogress=function(e){ if(e.lengthComputable&&onProg) onProg(e.loaded/e.total); };
-      xhr.onload=function(){ (xhr.status>=200&&xhr.status<300)?res("auditions/"+path):rej(new Error(xhr.responseText||("HTTP "+xhr.status))); };
+      xhr.onload=function(){ (xhr.status>=200&&xhr.status<300)?res("auditions/"+path):rej(new Error("upload "+xhr.status+": "+(xhr.responseText||""))); };
       xhr.onerror=function(){ rej(new Error("network")); };
       xhr.send(file);
     });
@@ -512,20 +511,23 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
       var r={}; try{ r=await sb.from('kk_entries').insert(row); }catch(e2){ r={error:e2}; }
       if(r && r.error){
         var extra=(shout?shout+" — ":"")+"Level: "+level+" · IG: "+insta+" · Playtomic: "+play+" · "+email;
-        try{ await sb.from('kk_entries').insert({ name:name, city:city, handle:insta, pitch:extra, video_path:vpath, file_name:_ef.name, file_size:_ef.size }); }catch(e3){}
+        var r2={}; try{ r2=await sb.from('kk_entries').insert({ name:name, city:city, handle:insta, pitch:extra, video_path:vpath, file_name:_ef.name, file_size:_ef.size }); }catch(e3){ r2={error:e3}; }
+        if(r2 && r2.error){ throw new Error("save "+(r2.error.code||"")+": "+(r2.error.message||r2.error)); }
       }
-      try{ if(email) sb.from('kings_signups').insert({ email:email, source:"kk-entry · "+(city||"") }); }catch(e4){}
+      try{ if(email) sb.from('kings_signups').insert({ email:email, source:"kk-entry · "+(city||"") }).then(function(){},function(){}); }catch(e4){}
       E('entry').style.display='none'; E('e_done').classList.add('on');
       try{ makeShareCard({name:name, club:city, level:level, line:shout, file:_ef}); }catch(_c){}
       try{ localStorage.removeItem('kk_entry_draft'); }catch(_d){}
     }catch(err){
       btn.disabled=false; btn.textContent='Enter the hunt'; E('e_bar').classList.remove('on');
       var m=(err&&err.message)||'';
+      try{ console.error('KOURT entry failed:', m); }catch(_l){}
+      var ref=" (ref "+(/^save/.test(m)?"S":"U")+((m.match(/\b[45]\d\d\b/)||[""])[0])+")";
       eMsg(
         (/network/i.test(m)||!navigator.onLine) ? "Upload didn't finish — looks like your connection dropped. Your details are saved, just hit Enter again on better signal." :
         /413|large|entity too/i.test(m) ? "That video's too big to upload here — try a shorter clip." :
-        /bucket|exist|404/i.test(m) ? "Entries aren't switched on yet — try again shortly." :
-        "Something went wrong — give it another go (your details are saved).",
+        /bucket|exist|404|security|unauthori|denied/i.test(m) ? "Entries aren't switched on yet. Your details are saved, try again shortly."+ref :
+        "Something went wrong — give it another go (your details are saved)."+ref,
       'err');
     }
   });
