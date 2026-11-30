@@ -386,15 +386,15 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
   <div class="wrap">
     <div class="kicker reveal" style="display:block;margin-bottom:16px;">Enter the hunt</div>
     <h2 class="h-xl reveal">Think you've got it?</h2>
-    <p class="reveal">Film yourself playing — and tell us why it should be you. Add your details, and you're in.</p>
+    <p class="reveal">Film yourself playing — and tell us why it should be you. Add your details, and you're in. Open to Playtomic level 3.0 and up.</p>
     <form class="entryform reveal" id="entry" onsubmit="return false">
       <div class="efl"><label for="e_name">Your name</label><input id="e_name" type="text" autocomplete="name" placeholder="First and last name"></div>
       <div class="efl"><label for="e_email">Email</label><input id="e_email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com"></div>
       <div class="erow">
         <div class="efl"><label for="e_city">City / club</label><input id="e_city" type="text" list="e_clubs" placeholder="Start typing your club or town"><datalist id="e_clubs"><option value="Padium Canary Wharf"></option><option value="Padium Cardiff Bay"></option><option value="Rocket Padel Ilford"></option><option value="Rocket Padel Battersea"></option><option value="Rocket Padel Bristol"></option><option value="Rocks Lane Chiswick"></option><option value="Stratford Padel Club"></option><option value="Racketeer Park Royal"></option><option value="Parkside Padel Club"></option><option value="Bloom Padel Heathrow"></option><option value="Bushey Padel"></option><option value="Padel Tree Bushey"></option><option value="Encourt Padel &amp; Wellness"></option><option value="Game4Padel"></option><option value="Pure Padel"></option><option value="Powerleague Padel"></option><option value="David Lloyd"></option><option value="Virgin Active"></option><option value="Will to Win"></option><option value="London"></option><option value="Watford"></option><option value="Bushey"></option><option value="St Albans"></option><option value="Hemel Hempstead"></option><option value="Hatfield"></option><option value="Stevenage"></option><option value="Manchester"></option><option value="Birmingham"></option><option value="Leeds"></option><option value="Liverpool"></option><option value="Bristol"></option><option value="Sheffield"></option><option value="Nottingham"></option><option value="Leicester"></option><option value="Newcastle"></option><option value="Edinburgh"></option><option value="Glasgow"></option><option value="Cardiff"></option><option value="Belfast"></option><option value="Brighton"></option><option value="Reading"></option><option value="Oxford"></option><option value="Cambridge"></option><option value="Milton Keynes"></option><option value="Southampton"></option><option value="Portsmouth"></option><option value="Bournemouth"></option><option value="Exeter"></option><option value="Coventry"></option><option value="Derby"></option><option value="York"></option><option value="Hull"></option><option value="Norwich"></option><option value="Ipswich"></option><option value="Luton"></option><option value="Croydon"></option><option value="Kingston upon Thames"></option><option value="Richmond"></option><option value="Wimbledon"></option><option value="Guildford"></option><option value="Woking"></option><option value="Chelmsford"></option><option value="Colchester"></option><option value="Swindon"></option><option value="Cheltenham"></option><option value="Bath"></option><option value="Aberdeen"></option><option value="Dundee"></option><option value="Swansea"></option></datalist></div>
-        <div class="efl"><label for="e_level">Playtomic level</label><select id="e_level"><option value="">Select</option><option>1.0 – 2.0 (new)</option><option>2.0 – 2.5</option><option>2.5 – 3.0</option><option>3.0 – 3.5</option><option>3.5 – 4.0</option><option>4.0 – 4.5</option><option>4.5 – 5.0</option><option>5.0+ (elite)</option></select></div>
+        <div class="efl"><label for="e_level">Playtomic level <span class="opt">· 3.0+ only</span></label><select id="e_level"><option value="">Select</option><option>3.0 – 3.5</option><option>3.5 – 4.0</option><option>4.0 – 4.5</option><option>4.5 – 5.0</option><option>5.0+ (elite)</option></select></div>
       </div>
-      <div class="efl eplay"><label for="e_play">Playtomic profile</label><input id="e_play" type="text" autocapitalize="none" placeholder="Paste your Playtomic profile link"><div class="ehint">This is how we verify your level and build your player card. In the Playtomic app: tap your profile → <b>Share</b> → <b>Copy link</b>.</div></div>
+      <div class="efl eplay"><div class="ehint" style="margin-top:0">We check every shortlisted player's level on <b>Playtomic</b>, so enter the name you play under.</div></div>
       <div class="efl"><label for="e_insta">Instagram <span class="opt">· optional</span></label><input id="e_insta" type="text" autocapitalize="none" placeholder="@yourhandle"></div>
       <div class="efl"><label for="e_shout">Your shout <span class="opt">· why you? (optional)</span></label><input id="e_shout" type="text" placeholder="One line about you — the more you, the better"></div>
       <div class="efl"><label>Your video</label>
@@ -486,21 +486,21 @@ footer{border-top:1px solid var(--line);padding:46px 0 40px;}
   E('entry').addEventListener('submit', async function(e){
     e.preventDefault();
     var name=E('e_name').value.trim(), email=E('e_email').value.trim(), city=E('e_city').value.trim(),
-        level=E('e_level').value, insta=E('e_insta').value.trim(), play=E('e_play').value.trim(), shout=E('e_shout').value.trim();
+        level=E('e_level').value, insta=E('e_insta').value.trim(), shout=E('e_shout').value.trim();
     eMsg('');
     if(!name){ return eMsg('Add your name.','err'); }
     if(!/^.+@.+\..+$/.test(email)){ return eMsg('Add a valid email.','err'); }
-    if(!play){ return eMsg('Add your Playtomic profile link — it’s how we verify your level.','err'); }
+    if(!level){ return eMsg('Pick your Playtomic level. Entry is 3.0 and up.','err'); }
     if(!_ef){ return eMsg('Add a video of you playing.','err'); }
     if(_ef.size>200*1048576){ return eMsg("That video's a bit big — keep it under 200MB.",'err'); }
     if(!E('e_consent').checked){ return eMsg('Tick the box so we can use your clip.','err'); }
     var btn=E('e_go'); btn.disabled=true; btn.textContent='Uploading…'; E('e_bar').classList.add('on');
     try{
       var vpath=await eUp(_ef,function(p){ E('e_barfill').style.width=Math.round(p*100)+'%'; });
-      var row={ name:name, email:email, city:city, level:level, handle:insta, playtomic:play, pitch:shout, video_path:vpath, file_name:_ef.name, file_size:_ef.size };
+      var row={ name:name, email:email, city:city, level:level, handle:insta, pitch:shout, video_path:vpath, file_name:_ef.name, file_size:_ef.size };
       var r={}; try{ r=await sb.from('kk_entries').insert(row); }catch(e2){ r={error:e2}; }
       if(r && r.error){
-        var extra=(shout?shout+" — ":"")+"Level: "+level+" · IG: "+insta+" · Playtomic: "+play+" · "+email;
+        var extra=(shout?shout+" — ":"")+"Level: "+level+" · IG: "+insta+" · "+email;
         try{ await sb.from('kk_entries').insert({ name:name, city:city, handle:insta, pitch:extra, video_path:vpath, file_name:_ef.name, file_size:_ef.size }); }catch(e3){}
       }
       try{ if(email) sb.from('kings_signups').insert({ email:email, source:"kk-entry · "+(city||"") }); }catch(e4){}
